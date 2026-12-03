@@ -18,7 +18,7 @@ Give a fast, scannable recap of how all agents are going. Read-only: never stop,
 3. Background shell tasks this session started: for each `running.outputPath` you know of, read the last ~20 lines.
 4. Subagents spawned this session: use what their last results or notifications already said in context. Do not re-run them.
 
-Filter ListAgents: drop `offline` Remote Control sessions (count them in the totals line only) and sessions plainly about other projects.
+Filter ListAgents: list only sessions that are busy or running and belong to this project (its name in the title, or started for it this session). Drop sessions about other projects entirely, even when running. Count idle and offline sessions in the totals line only; never list them as Done.
 
 Map hc jobs to states:
 - `blocked` set → 🟠 Needs you, Latest = the blocked reason plus terminal address.

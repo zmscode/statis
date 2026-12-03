@@ -112,7 +112,8 @@ def main():
     for t in data.get("terminals", []):
         where = t.get("where") or ""
         is_agent = t.get("agent") in ("claude-code", "antigravity", "codex")
-        in_project = where.startswith(PROJECT)
+        cwd = (t.get("cwd") or "").replace("\\", "/")
+        in_project = bool(PROJECT) and (where.startswith(PROJECT) or f"/{PROJECT}/" in cwd + "/")
         named_job = bool(t.get("name")) and is_agent
         helper = re.search(r"Usage|Antigravity", where) and t.get("status") != "working"
         if (in_project and named_job) or (in_project and t.get("status") == "working" and not helper):
